@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | KinclongHub</title>
+
+    <link rel="stylesheet" href="css 1.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <img src="cleaninng.jpg" alt="Logo">
+
+        <div>
+
+            <h2>KinclongHub</h2>
+
+            <p>Cleaning Service Profesional</p>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <ul>
+
+            <li><a href="index.html">Beranda</a></li>
+
+            <li><a href="halaman transaksi.html">Transaksi</a></li>
+
+            <li><a href="daftar.html">Daftar Transaksi</a></li>
+
+            <li><a href="profile.html">Profil</a></li>
+
+            <li><a href="login.html" class="active">Login</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="login">
+
+    <div class="login-box">
+
+        <h2>Login Akun</h2>
+
+        <p>Silakan masuk untuk melakukan transaksi.</p>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+
+            <input class="input-username"
+            type="text"
+            id="username"
+            placeholder="Masukkan username">
+
+            <label>Password</label>
+
+            <input class="input-password"
+            type="password"
+            id="password"
+            placeholder="Masukkan password">
+
+            <div class="remember">
+
+                <input
+                type="checkbox"
+                id="ingat">
+
+                <label for="ingat">
+
+                    Ingat Saya
+
+                </label>
+
+            </div>
+
+            <button class="login-button">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <center>
+
+            <a href="index.html" class="btn">
+
+                <i class="fa-solid fa-house"></i>
+
+                Kembali ke Beranda
+
+            </a>
+
+        </center>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-content">
+
+        <h2>KinclongHub</h2>
+
+        <p>
+
+            Solusi Cleaning Service Profesional Indonesia.
+
+        </p>
+
+        <div class="social">
+
+            <a href="#"><i class="fab fa-facebook"></i></a>
+
+            <a href="#"><i class="fab fa-instagram"></i></a>
+
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+
+        </div>
+
+        <p class="copy">
+
+            © 2026 KinclongHub. All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script>
+    
+const user = [
+
+    {
+        nama: "renol",
+        age: 30,
+        isRegistered: true,
+        password: "renol123"
+    },
+
+    {
+        nama: "benny",
+        age: 54,
+        isRegistered: true,
+        password: "benny123"
+    },
+
+    {
+        nama: "hilda",
+        age: 20,
+        isRegistered: true,
+        password: "hilda123"
+    },
+
+    {
+        nama: "sabila",
+        age: 24,
+        isRegistered: true,
+        password: "sabila123"
+    },
+
+    {
+        nama: "leo",
+        age: 21,
+        isRegistered: true,
+        password: "leo123"
+    }
+
+];
+
+const loginButton = document.querySelector(".login-button");
+loginButton.addEventListener("click", function(e){
+
+    e.preventDefault();
+
+    const username = document.querySelector(".input-username").value;
+    const password = document.querySelector(".input-password").value;
+
+    let foundUser = null;
+
+    for(let i = 0; i < user.length; i++){
+
+        if(username === user[i].nama){
+
+            foundUser = user[i];
+            break;
+
+        }
+
+    }
+
+    if(foundUser){
+
+        if(password === foundUser.password){
+
+            alert("Login Berhasil!");
+
+            window.location.href = "halaman transaksi.html";
+
+        }else{
+
+            alert("Password salah!");
+
+        }
+
+    }else{
+
+        alert("Username tidak ditemukan!");
+
+    }
+
+});
+
+
+</script>
+
+</body>
+
+</html>
